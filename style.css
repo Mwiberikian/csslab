@@ -1,0 +1,648 @@
+/* ============================================================
+   JIKO STREET — Stylesheet
+   Design language: a Nairobi night market at the grill — charcoal
+   dark, ember orange, turmeric gold. Headings are set like
+   hand-painted stall signboards; the gallery flips like a small
+   wooden menu board.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --charcoal:      #181310;
+  --charcoal-2:    #241c17;
+  --charcoal-3:    #2e2319;
+  --ember:         #e8622c;
+  --ember-dim:     rgba(232, 98, 44, 0.35);
+  --turmeric:      #e3a83b;
+  --ash:           #efe6d8;
+  --ash-dim:       #b8a890;
+  --leaf:          #7a9b66;
+  --line:          rgba(232, 98, 44, 0.22);
+
+  --font-display:  'Bebas Neue', 'Arial Narrow', sans-serif;
+  --font-body:     'Work Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ---------- RESET & BASE ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: radial-gradient(ellipse at top, var(--charcoal-2) 0%, var(--charcoal) 60%);
+  color: var(--ash);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--ember);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--turmeric);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  color: var(--ash);
+  font-weight: 400;
+}
+
+h1 { font-size: 3.4rem; line-height: 1.05; }
+h2 { font-size: 2.1rem; }
+h3 { font-size: 1.4rem; color: var(--turmeric); margin-bottom: 0.5rem; }
+
+p { color: var(--ash-dim); margin-bottom: 1rem; max-width: 65ch; }
+
+ul, ol { margin-left: 1.4rem; margin-bottom: 1rem; color: var(--ash-dim); }
+li { margin-bottom: 0.3rem; }
+
+/* Chalk-sign section headers: a hand-drawn dashed underline that
+   nods to menu boards without decorating every heading equally. */
+main > section > h2,
+main > h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.6rem;
+}
+
+main > section > h2::after,
+main > h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 70%;
+  height: 3px;
+  background-image: repeating-linear-gradient(
+    90deg, var(--ember) 0, var(--ember) 10px, transparent 10px, transparent 16px
+  );
+  transform: rotate(-0.6deg);
+}
+
+/* ---------- LAYOUT SHELL ---------- */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 2rem 4rem;
+}
+
+section {
+  margin-bottom: 3rem;
+}
+
+/* ---------- HEADER & NAV (Flexbox) ---------- */
+header {
+  background: rgba(24, 19, 16, 0.92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(4px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+header h1 {
+  font-size: 1rem;
+  padding: 0;
+}
+
+header > .site-title,
+header h1 {
+  padding-top: 1rem;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.9rem 2rem 1.2rem;
+}
+
+nav .brand {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.06em;
+  color: var(--ember);
+}
+
+nav .brand span {
+  color: var(--turmeric);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8rem;
+  list-style: none;
+  margin: 0;
+}
+
+nav ul li a {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ash-dim);
+  position: relative;
+  padding-bottom: 4px;
+}
+
+nav ul li a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--ember);
+  transition: width 0.25s ease;
+}
+
+nav ul li a:hover {
+  color: var(--ash);
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+/* Legacy plain <header><h1> markup (no .brand wrapper) still reads
+   fine: shrink the h1 so it behaves like a nav brand line. */
+header > h1:first-child {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--ember);
+  text-align: center;
+  padding-top: 1.2rem;
+}
+
+header > p {
+  text-align: center;
+  color: var(--ash-dim);
+  font-style: italic;
+  margin-bottom: 0.8rem;
+}
+
+/* ---------- HERO (home page) ---------- */
+.hero {
+  position: relative;
+  padding: 5rem 2rem;
+  margin: 0 0 3rem;
+  text-align: center;
+  background:
+    linear-gradient(rgba(24,19,16,0.78), rgba(24,19,16,0.92)),
+    url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200') center/cover;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero h1 {
+  font-size: 4rem;
+  color: var(--ash);
+  text-shadow: 0 2px 24px rgba(0,0,0,0.6);
+}
+
+.hero h1 span {
+  color: var(--ember);
+}
+
+.hero p {
+  max-width: 520px;
+  margin: 1rem auto 2rem;
+  color: var(--ash-dim);
+  font-size: 1.1rem;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn,
+button,
+input[type="submit"] {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.8rem;
+  border-radius: 3px;
+  border: 1px solid var(--ember);
+  background: var(--ember);
+  color: var(--charcoal);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover,
+button:hover,
+input[type="submit"]:hover {
+  background: var(--turmeric);
+  border-color: var(--turmeric);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(232, 98, 44, 0.25);
+}
+
+.btn-ghost,
+button[type="reset"] {
+  background: transparent;
+  color: var(--ash);
+  border: 1px solid var(--ash-dim);
+}
+
+.btn-ghost:hover,
+button[type="reset"]:hover {
+  background: rgba(239, 230, 216, 0.08);
+  color: var(--ash);
+  box-shadow: none;
+}
+
+/* ---------- CARDS (why-cards, dish highlights) ---------- */
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  list-style: none;
+  margin: 0;
+}
+
+.card-grid li,
+.card {
+  flex: 1 1 220px;
+  background: var(--charcoal-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.6rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card-grid li:hover,
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ember);
+}
+
+/* ---------- FIGURE / BLOCKQUOTE / MISC TEXT ---------- */
+figure {
+  margin: 1.6rem 0;
+  border: 1px solid var(--line);
+  background: var(--charcoal-2);
+  padding: 0.8rem;
+  border-radius: 6px;
+  max-width: 520px;
+}
+
+figcaption {
+  color: var(--ash-dim);
+  font-size: 0.85rem;
+  font-style: italic;
+  padding-top: 0.6rem;
+}
+
+blockquote {
+  border-left: 3px solid var(--ember);
+  padding: 0.4rem 0 0.4rem 1.4rem;
+  margin: 1.6rem 0;
+  color: var(--turmeric);
+  font-style: italic;
+  font-size: 1.15rem;
+  max-width: 60ch;
+}
+
+mark {
+  background: var(--ember-dim);
+  color: var(--ash);
+  padding: 0.05em 0.3em;
+  border-radius: 2px;
+}
+
+address {
+  font-style: normal;
+  color: var(--ash-dim);
+  line-height: 1.9;
+}
+
+hr {
+  border: none;
+  border-top: 1px dashed var(--line);
+  margin: 2rem 0;
+}
+
+small {
+  color: var(--ash-dim);
+  opacity: 0.8;
+}
+
+/* ---------- TABLES (dishes, office hours) ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--charcoal-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 1.6rem;
+}
+
+caption {
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--turmeric);
+  padding-bottom: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ash-dim);
+}
+
+th {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ember);
+  background: rgba(232, 98, 44, 0.08);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: rgba(232, 98, 44, 0.06);
+  color: var(--ash);
+}
+
+/* ---------- FORM (vendor registration) ---------- */
+form {
+  max-width: 640px;
+}
+
+fieldset {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 1.6rem 1.8rem;
+  margin-bottom: 1.8rem;
+  background: var(--charcoal-2);
+}
+
+legend {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--ember);
+  padding: 0 0.6rem;
+  letter-spacing: 0.03em;
+}
+
+form p {
+  margin-bottom: 1.1rem;
+  max-width: none;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ash-dim);
+  margin-bottom: 0.4rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  background: var(--charcoal);
+  border: 1px solid var(--ash-dim);
+  border-radius: 4px;
+  color: var(--ash);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="color"] {
+  width: 60px;
+  height: 40px;
+  padding: 0.2rem;
+  border: 1px solid var(--ash-dim);
+  border-radius: 4px;
+  background: var(--charcoal);
+  cursor: pointer;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--ember);
+  box-shadow: 0 0 0 3px var(--ember-dim);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Checkbox / radio groups: keep native controls, just line them up
+   with breathing room next to their inline labels. */
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  accent-color: var(--ember);
+  margin-right: 0.4rem;
+}
+
+fieldset p label[for] {
+  display: inline;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+  color: var(--ash-dim);
+  margin-right: 1.2rem;
+}
+
+/* ---------- GALLERY (CSS flip cards) ---------- */
+.gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  list-style: none;
+  margin: 0;
+}
+
+.flip-card {
+  flex: 1 1 260px;
+  max-width: 300px;
+  height: 320px;
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card:focus-within .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.flip-card-front {
+  background: var(--charcoal-2);
+}
+
+.flip-card-front img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.flip-card-front figcaption {
+  border: none;
+  background: none;
+  padding: 0.9rem 0.6rem 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--turmeric);
+  font-style: normal;
+}
+
+.flip-card-back {
+  background: linear-gradient(160deg, var(--charcoal-3), var(--charcoal));
+  color: var(--ash-dim);
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem;
+  font-size: 0.9rem;
+}
+
+.flip-card-back p {
+  color: var(--ash-dim);
+  max-width: none;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  border-top: 1px solid var(--line);
+  background: var(--charcoal-2);
+  padding: 2.4rem 2rem;
+  margin-top: 2rem;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.4rem;
+  list-style: none;
+}
+
+.footer-links a {
+  color: var(--ash-dim);
+  font-size: 0.85rem;
+}
+
+.footer-links a:hover {
+  color: var(--ember);
+}
+
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  margin-right: 0.4rem;
+  fill: currentColor;
+}
+
+footer p {
+  color: var(--ash-dim);
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+/* ---------- MAP / EMBEDS ---------- */
+iframe {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  max-width: 100%;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 700px) {
+  h1 { font-size: 2.4rem; }
+  .hero h1 { font-size: 2.6rem; }
+  main { padding: 2rem 1.2rem 3rem; }
+  nav { flex-direction: column; align-items: flex-start; }
+  .card-grid, .gallery-grid { flex-direction: column; }
+  .flip-card { max-width: 100%; }
+  table, thead, tbody, th, td, tr { display: block; }
+  thead { display: none; }
+  td {
+    border-bottom: none;
+    padding: 0.4rem 1rem;
+  }
+  tr {
+    border-bottom: 1px solid var(--line);
+    padding: 0.6rem 0;
+  }
+}
